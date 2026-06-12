@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greenfield Parent Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="error-display" style="display: none; padding: 20px; background: #fff0f0; color: #a00; border: 2px solid #e00; margin: 20px; font-family: monospace; border-radius: 8px; z-index: 9999; position: relative;">
+      <h2>Parent Portal Error:</h2>
+      <pre id="error-stack" style="white-space: pre-wrap;"></pre>
+    </div>
+    <script>
+      window.addEventListener('error', function(event) {
+        document.getElementById('error-display').style.display = 'block';
+        document.getElementById('error-stack').textContent += '\n' + event.message + ' at ' + event.filename + ':' + event.lineno + ':' + event.colno + '\n' + (event.error ? event.error.stack : '');
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        document.getElementById('error-display').style.display = 'block';
+        document.getElementById('error-stack').textContent += '\nUnhandled Rejection: ' + event.reason;
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
